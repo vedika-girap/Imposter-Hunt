@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imposter Hunt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👻 Imposter Hunt</h1>
+            <p class="subtitle">Find the imposter among you... if you dare!</p>
+            <button id="soundToggle" class="btn btn-secondary" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">🔊 Sound ON</button>
+        </header>
+
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <div class="card">
+                <h2>Welcome!</h2>
+                <div class="button-group">
+                    <button id="createRoomBtn" class="btn btn-primary">Create Room</button>
+                    <button id="joinRoomBtn" class="btn btn-secondary">Join Room</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Room Screen -->
+        <div id="createRoomScreen" class="screen">
+            <div class="card">
+                <h2>Create a Room</h2>
+                <form id="createRoomForm">
+                    <div class="form-group">
+                        <label for="hostName">Your Name:</label>
+                        <input type="text" id="hostName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="playerCount">Number of Players:</label>
+                        <input type="number" id="playerCount" min="3" max="10" value="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gameMode">Game Mode:</label>
+                        <select id="gameMode" class="form-control">
+                            <option value="normal">Normal Mode (Random Words)</option>
+                            <option value="host">Host Mode (Custom Words)</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Create</button>
+                        <button type="button" id="backFromCreate" class="btn btn-secondary">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Join Room Screen -->
+        <div id="joinRoomScreen" class="screen">
+            <div class="card">
+                <h2>Join a Room</h2>
+                <form id="joinRoomForm">
+                    <div class="form-group">
+                        <label for="playerName">Your Name:</label>
+                        <input type="text" id="playerName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="roomKey">Room Key:</label>
+                        <input type="text" id="roomKey" required placeholder="Enter room key" maxlength="6">
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Join</button>
+                        <button type="button" id="backFromJoin" class="btn btn-secondary">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Waiting Room Screen -->
+        <div id="waitingScreen" class="screen">
+            <div class="card">
+                <h2>Waiting Room</h2>
+                <div class="room-info">
+                    <p>Room Key: <span id="displayRoomKey" class="room-key"></span></p>
+                    <p>Players: <span id="playerCounter">0/0</span></p>
+                    <p>Mode: <span id="displayGameMode" class="game-mode"></span></p>
+                </div>
+                <div id="voiceControls" class="voice-controls" style="display: none;">
+                    <button id="toggleMicBtn" class="btn btn-voice">🎤 Mute</button>
+                    <span class="voice-status">Voice chat active</span>
+                </div>
+                <div id="playerList" class="player-list"></div>
+                <div class="button-group">
+                    <button id="startGameBtn" class="btn btn-primary" style="display: none;">Start Game</button>
+                    <button id="leaveRoomBtn" class="btn btn-danger">Leave Room</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Words Screen (Host Mode Only) -->
+        <div id="customWordsScreen" class="screen">
+            <div class="card">
+                <h2>Set Custom Words</h2>
+                <p class="subtitle">Enter the words for this round</p>
+                <form id="customWordsForm">
+                    <div class="form-group">
+                        <label for="regularWord">Regular Word:</label>
+                        <input type="text" id="regularWord" required placeholder="e.g., CAT" style="text-transform: uppercase;">
+                    </div>
+                    <div class="form-group">
+                        <label for="imposterWord">Imposter Word:</label>
+                        <input type="text" id="imposterWord" required placeholder="e.g., DOG" style="text-transform: uppercase;">
+                    </div>
+                    <p class="info-text">The imposter will be chosen randomly by the game</p>
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">Start Game</button>
+                        <button type="button" id="backToWaitingBtn" class="btn btn-secondary">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="card">
+                <h2>Your Word</h2>
+                <div class="word-display">
+                    <p id="yourWord" class="word"></p>
+                </div>
+                <div id="gameVoiceControls" class="voice-controls" style="display: none;">
+                    <button id="toggleMicBtn" class="btn btn-voice">🎤 Mute</button>
+                    <span class="voice-status">Voice chat active</span>
+                </div>
+                <div class="game-info">
+                    <p>Players: <span id="gamePlayerCount"></span></p>
+                    <p class="hint">💡 Discuss and find the imposter!</p>
+                </div>
+                <div id="gamePlayerList" class="player-list"></div>
+                <div class="voting-section">
+                    <h3>Vote for the Imposter</h3>
+                    <div id="votingButtons" class="voting-buttons"></div>
+                </div>
+                <div class="button-group">
+                    <button id="endGameBtn" class="btn btn-danger" style="display: none;">End Game</button>
+                    <button id="exitGameBtn" class="btn btn-secondary" style="display: none;">Exit Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="card">
+                <h2>Game Over!</h2>
+                <div id="resultsContent" class="results-content"></div>
+                <div class="button-group">
+                    <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+                    <button id="backToHomeBtn" class="btn btn-secondary">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+    
+    <!-- Game Logic -->
+    <script src="game.js"></script>
+</body>
+</html>
